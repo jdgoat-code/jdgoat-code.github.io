@@ -7,11 +7,20 @@ export default function FeaturedProject() {
       <article className="featured">
         <div className="featured__media">
           {flowstate.screenshot ? (
-            <img
-              src={flowstate.screenshot}
-              alt="Screenshot of the Flowstate project board"
-              loading="lazy"
-            />
+            <a
+              href={flowstate.screenshot}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the Flowstate screenshots full size"
+            >
+              <img
+                src={flowstate.screenshot}
+                alt="Flowstate screenshots: a kanban project board with team members, an analytics dashboard, the workspace customization panel, and light mode"
+                width="2400"
+                height="1520"
+                loading="lazy"
+              />
+            </a>
           ) : (
             <div className="placeholder" role="img" aria-label="Screenshot placeholder">
               <span>Flowstate screenshot</span>
@@ -22,6 +31,9 @@ export default function FeaturedProject() {
 
         <div className="featured__body">
           <div className="featured__header">
+            {flowstate.logo && (
+              <img className="featured__logo" src={flowstate.logo} alt="" width="40" height="40" />
+            )}
             <h3>{flowstate.name}</h3>
             <span className="status">{flowstate.status}</span>
           </div>

@@ -254,7 +254,7 @@ a { color: inherit; }
    ============================================================ */
 .featured {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr; /* screenshot on top, details below */
   gap: var(--space-6);
   padding: var(--space-6);
   background: var(--surface);
@@ -289,6 +289,11 @@ a { color: inherit; }
 }
 
 .featured__header h3 { font-size: 1.5rem; }
+
+.featured__logo { width: 40px; height: 40px; border-radius: 10px; }
+
+.featured__media img { height: auto; }
+.featured__media a { display: block; cursor: zoom-in; }
 
 .featured__label {
   font-size: 0.75rem;

@@ -30,7 +30,7 @@ npm run dev
 - [x] Resume added at `public/resume.pdf`
 - [x] LinkedIn and email set in `siteData.js`
 - [ ] Set the real Flowstate repo URL in `siteData.js`
-- [ ] Add a clean Flowstate screenshot (see note below)
+- [x] Flowstate showcase image added (public/flowstate-showcase.webp)
 - [ ] Replace the placeholder projects when you have real ones
 
 **Screenshot note:** your current screenshots contain profanity in task names. Retake them with clean sample data (e.g. "Design landing page") before putting them on a recruiter-facing site. Dark screenshots on this light site look great, so no need to restyle.

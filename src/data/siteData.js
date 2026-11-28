@@ -85,8 +85,9 @@ export const flowstate = {
   tech: ['React', 'JavaScript', 'Node.js', 'Supabase', 'Ollama', 'HTML', 'CSS'],
   // TODO: replace with the real Flowstate repository URL
   repo: '',
-  // Add a clean screenshot at public/flowstate-screenshot.png, then set this to '/flowstate-screenshot.png'
-  screenshot: '',
+  // Combined showcase of the board, analytics and workspace customization.
+  screenshot: '/flowstate-showcase.webp',
+  logo: '/flowstate-logo.svg',
 }
 
 // Placeholder projects. Replace these with real ones as you build them.
