@@ -2,21 +2,26 @@ import Section from './Section.jsx'
 import ContactForm from './ContactForm.jsx'
 import { links } from '../data/siteData.js'
 
-function ContactItem({ label, href, display }) {
+// A whole row you can click: opens the profile in a new tab.
+function ContactLink({ label, href, display }) {
+  return (
+    <li className="contact__item contact__item--link">
+      <a href={href} className="contact__row" target="_blank" rel="noopener noreferrer">
+        <span className="contact__label">{label}</span>
+        <span className="contact__value">
+          {display} <span className="contact__arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </li>
+  )
+}
+
+// Plain text row (not a link), e.g. the email address.
+function ContactText({ label, value }) {
   return (
     <li className="contact__item">
       <span className="contact__label">{label}</span>
-      {href ? (
-        <a
-          href={href}
-          className="link"
-          {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {display}
-        </a>
-      ) : (
-        <span className="contact__missing">Coming soon</span>
-      )}
+      <span className="contact__value contact__value--plain">{value || 'Coming soon'}</span>
     </li>
   )
 }
@@ -32,17 +37,13 @@ export default function Contact() {
             me a message using the form.
           </p>
           <ul className="contact">
-            <ContactItem label="GitHub" href={links.github} display="github.com/jdgoat-code" />
-            <ContactItem
+            <ContactLink label="GitHub" href={links.github} display="github.com/jdgoat-code" />
+            <ContactLink
               label="LinkedIn"
               href={links.linkedin}
               display="linkedin.com/in/justin-vergara"
             />
-            <ContactItem
-              label="Email"
-              href={links.email ? `mailto:${links.email}` : ''}
-              display={links.email}
-            />
+            <ContactText label="Email" value={links.email} />
           </ul>
         </div>
 

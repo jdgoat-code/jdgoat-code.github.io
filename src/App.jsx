@@ -5,7 +5,6 @@ import TechStack from './components/TechStack.jsx'
 import Certifications from './components/Certifications.jsx'
 import FeaturedProject from './components/FeaturedProject.jsx'
 import OtherProjects from './components/OtherProjects.jsx'
-import Resume from './components/Resume.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -21,7 +20,6 @@ export default function App() {
         <FeaturedProject />
         <OtherProjects />
         <Certifications />
-        <Resume />
         <Contact />
       </main>
       <Footer />
