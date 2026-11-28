@@ -14,6 +14,10 @@ export const links = {
   github: 'https://github.com/jdgoat-code',
   linkedin: 'https://www.linkedin.com/in/justin-vergara',
   email: 'vergarajustinn@gmail.com',
+  // Contact form delivery. Leave '' to open the visitor's email app instead.
+  // To receive messages directly: create a free form at https://formspree.io
+  // and paste its URL here, e.g. 'https://formspree.io/f/xxxxxxxx'
+  formEndpoint: '',
   // Put your resume at public/resume.pdf
   resume: '/resume.pdf',
 }

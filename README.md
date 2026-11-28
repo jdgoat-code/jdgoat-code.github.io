@@ -59,3 +59,10 @@ git push -u origin main
 | `npm run dev` | Dev server with live reload |
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serve the production build locally |
+
+## Contact form
+
+The form in the Contact section has two modes:
+
+- **Default (`formEndpoint: ''`)**: opens the visitor's email app with the message filled in. No setup needed.
+- **Direct to your inbox**: sign up free at https://formspree.io, create a form with your email, copy its URL (looks like `https://formspree.io/f/xxxxxxxx`), and paste it into `formEndpoint` in `src/data/siteData.js`. Visitors then send messages without leaving your site.

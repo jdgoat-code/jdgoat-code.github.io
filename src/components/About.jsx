@@ -11,7 +11,7 @@ export default function About() {
           working through the problems that come up along the way.
         </p>
         <p>
-          My main project is Flowstate, a gamified web app for task management and team
+          My main project is Flowstate, a web app for task management and team
           collaboration. Building it has given me hands-on experience with React,
           Node.js, and Supabase, and with designing features around how people
           actually work together.

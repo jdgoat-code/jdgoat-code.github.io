@@ -1,4 +1,5 @@
 import Section from './Section.jsx'
+import ContactForm from './ContactForm.jsx'
 import { links } from '../data/siteData.js'
 
 function ContactItem({ label, href, display }) {
@@ -35,6 +36,7 @@ export default function Contact() {
           display={links.email}
         />
       </ul>
+      <ContactForm />
     </Section>
   )
 }

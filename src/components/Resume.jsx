@@ -5,9 +5,14 @@ export default function Resume() {
   return (
     <Section id="resume" title="Resume">
       <div className="panel">
-        <p>Download a copy of my resume as a PDF.</p>
-        <a href={links.resume} download className="btn btn--primary">
-          Download resume (PDF)
+        <p>View my resume as a PDF. It opens in a new tab.</p>
+        <a
+          href={links.resume}
+          className="btn btn--primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View resume
         </a>
       </div>
     </Section>

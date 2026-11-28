@@ -11,8 +11,13 @@ export default function Hero() {
           <a href="#projects" className="btn btn--primary">
             View projects
           </a>
-          <a href={links.resume} download className="btn btn--secondary">
-            Download resume
+          <a
+            href={links.resume}
+            className="btn btn--secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View resume
           </a>
         </div>
       </div>
