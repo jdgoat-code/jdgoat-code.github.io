@@ -1,0 +1,106 @@
+// All the text and links for the site live here.
+// Edit this one file to update your portfolio — no need to dig through components.
+
+export const profile = {
+  name: 'Justin',
+  fullName: 'Justin D. Vergara',
+  initials: 'JV',
+  title: 'Aspiring Software Developer',
+  intro:
+    'Computer Science student specializing in Software Engineering. I enjoy building practical applications and learning through hands-on projects. Right now I am building Flowstate, a productivity and team collaboration web app.',
+}
+
+export const links = {
+  github: 'https://github.com/jdgoat-code',
+  linkedin: 'https://www.linkedin.com/in/justin-vergara',
+  email: 'vergarajustinn@gmail.com',
+  // Put your resume at public/resume.pdf
+  resume: '/resume.pdf',
+}
+
+export const techStack = [
+  'JavaScript',
+  'React',
+  'Node.js',
+  'HTML',
+  'CSS',
+  'Supabase',
+  'Git & GitHub',
+  'Python',
+  'Java',
+  'SQL',
+]
+
+// Certifications taken from the resume.
+// "mark" is the short text shown inside the badge.
+// To use an official badge image instead, put it in public/badges/ and add
+// badge: '/badges/your-file.png' to that entry.
+export const certifications = [
+  {
+    title: 'TOPCIT Level 4 (Proficient)',
+    issuer: 'Test of Practical Competency in IT',
+    year: '2025',
+    mark: 'L4',
+    tone: 'blue',
+  },
+  {
+    title: 'Certified Information Technology Specialist (Python)',
+    issuer: 'Certiport / Pearson VUE',
+    year: '2025',
+    mark: 'Py',
+    tone: 'green',
+  },
+  {
+    title: 'Certified Information Technology Specialist (Java)',
+    issuer: 'Certiport / Pearson VUE',
+    year: '2024',
+    mark: 'Jv',
+    tone: 'amber',
+  },
+  {
+    title: 'Cybersecurity Essentials (Junior Cybersecurity Analyst Career Path)',
+    issuer: 'Cisco Networking Academy',
+    year: 'Jul 2026',
+    mark: 'CS',
+    tone: 'slate',
+  },
+]
+
+export const flowstate = {
+  name: 'Flowstate',
+  status: 'In Development',
+  description:
+    'Flowstate is a productivity and team collaboration web application inspired by tools like Trello. It helps individuals and teams organize tasks, manage projects, and collaborate through a shared workspace.',
+  features: [
+    'Personal task management',
+    'Team workspaces',
+    'Invite friends or teammates',
+    'Organize and assign tasks',
+    'AI-assisted functionality',
+  ],
+  tech: ['React', 'JavaScript', 'Node.js', 'Supabase', 'Ollama', 'HTML', 'CSS'],
+  // TODO: replace with the real Flowstate repository URL
+  repo: '',
+  // Add a clean screenshot at public/flowstate-screenshot.png, then set this to '/flowstate-screenshot.png'
+  screenshot: '',
+}
+
+// Placeholder projects. Replace these with real ones as you build them.
+export const otherProjects = [
+  {
+    title: 'Project Placeholder',
+    description:
+      'This is a placeholder. Add a short description of a future project here.',
+    tech: ['Tech', 'Stack'],
+    repo: '',
+    placeholder: true,
+  },
+  {
+    title: 'Project Placeholder',
+    description:
+      'This is a placeholder. Add a short description of a future project here.',
+    tech: ['Tech', 'Stack'],
+    repo: '',
+    placeholder: true,
+  },
+]

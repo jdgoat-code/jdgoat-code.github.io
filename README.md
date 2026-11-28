@@ -1,0 +1,61 @@
+# Justin's Portfolio
+
+Personal developer portfolio built with React + Vite. Static site, no backend.
+
+## Run it on your MacBook
+
+1. Install Node (if `node -v` fails in Terminal): download the LTS from https://nodejs.org, or with Homebrew run `brew install node`.
+2. Unzip this folder, then in Terminal:
+
+```bash
+cd ~/Downloads/jdgoat-code.github.io   # adjust to wherever you unzipped it
+npm install
+npm run dev
+```
+
+3. Open the `http://localhost:5173` link it prints.
+
+## Where to edit things
+
+| What | Where |
+|---|---|
+| Your text, links, tech list, Flowstate details | `src/data/siteData.js` |
+| Colors, fonts, spacing | top of `src/styles/global.css` (the `:root` block) |
+| Page sections | `src/components/` |
+| Resume PDF | put it at `public/resume.pdf` |
+| Flowstate screenshot | put it at `public/flowstate-screenshot.png`, then set `screenshot: '/flowstate-screenshot.png'` in `siteData.js` |
+
+## TODO before sharing
+
+- [x] Resume added at `public/resume.pdf`
+- [x] LinkedIn and email set in `siteData.js`
+- [ ] Set the real Flowstate repo URL in `siteData.js`
+- [ ] Add a clean Flowstate screenshot (see note below)
+- [ ] Replace the placeholder projects when you have real ones
+
+**Screenshot note:** your current screenshots contain profanity in task names. Retake them with clean sample data (e.g. "Design landing page") before putting them on a recruiter-facing site. Dark screenshots on this light site look great, so no need to restyle.
+
+## Deploy to GitHub Pages
+
+1. On GitHub, create a **public** repo named exactly `jdgoat-code.github.io`.
+2. In the project folder:
+
+```bash
+git init
+git add .
+git commit -m "Initial portfolio"
+git branch -M main
+git remote add origin https://github.com/jdgoat-code/jdgoat-code.github.io.git
+git push -u origin main
+```
+
+3. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`. After about a minute your site is live at https://jdgoat-code.github.io.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server with live reload |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
