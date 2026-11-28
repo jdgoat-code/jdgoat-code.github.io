@@ -24,19 +24,30 @@ function ContactItem({ label, href, display }) {
 export default function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <p className="prose">
-        I'd love to hear from you. Reach out through any of the links below.
-      </p>
-      <ul className="contact">
-        <ContactItem label="GitHub" href={links.github} display="github.com/jdgoat-code" />
-        <ContactItem label="LinkedIn" href={links.linkedin} display="linkedin.com/in/justin-vergara" />
-        <ContactItem
-          label="Email"
-          href={links.email ? `mailto:${links.email}` : ''}
-          display={links.email}
-        />
-      </ul>
-      <ContactForm />
+      {/* Two columns on desktop: links on the left, form on the right */}
+      <div className="contact-grid">
+        <div className="contact-info">
+          <p className="prose">
+            I'd love to hear from you. Reach out through any of the links below, or send
+            me a message using the form.
+          </p>
+          <ul className="contact">
+            <ContactItem label="GitHub" href={links.github} display="github.com/jdgoat-code" />
+            <ContactItem
+              label="LinkedIn"
+              href={links.linkedin}
+              display="linkedin.com/in/justin-vergara"
+            />
+            <ContactItem
+              label="Email"
+              href={links.email ? `mailto:${links.email}` : ''}
+              display={links.email}
+            />
+          </ul>
+        </div>
+
+        <ContactForm />
+      </div>
     </Section>
   )
 }

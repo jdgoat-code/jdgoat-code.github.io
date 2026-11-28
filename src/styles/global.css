@@ -440,6 +440,23 @@ a { color: inherit; }
 .contact__label { font-weight: 500; }
 .contact__missing { color: var(--text-muted); }
 
+/* Contact: links on the left, form on the right */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.contact-grid .contact { max-width: none; }
+.contact-grid .contact__item { flex-wrap: wrap; }
+.contact-grid .contact__item .link { overflow-wrap: anywhere; }
+
+.contact-grid .form {
+  margin-top: 0;
+  max-width: none;
+}
+
 /* Contact form */
 .form {
   display: flex;
@@ -495,6 +512,8 @@ a { color: inherit; }
    ============================================================ */
 @media (max-width: 860px) {
   .featured { grid-template-columns: 1fr; padding: var(--space-5); }
+
+  .contact-grid { grid-template-columns: 1fr; gap: var(--space-6); }
 
   .hero__grid { grid-template-columns: 1fr; gap: var(--space-5); }
   .hero__text { padding-bottom: 0; }

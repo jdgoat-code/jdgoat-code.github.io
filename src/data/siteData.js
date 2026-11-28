@@ -19,7 +19,7 @@ export const links = {
   // Contact form delivery. Leave '' to open the visitor's email app instead.
   // To receive messages directly: create a free form at https://formspree.io
   // and paste its URL here, e.g. 'https://formspree.io/f/xxxxxxxx'
-  formEndpoint: 'https://formspree.io/f/mvkanrqp',
+  formEndpoint: '',
   // Put your resume at public/resume.pdf
   resume: '/resume.pdf',
 }
