@@ -43,9 +43,10 @@ export const certifications = [
   {
     title: 'TOPCIT Level 4 (Proficient)',
     issuer: 'Test of Practical Competency in IT',
-    year: '2025',
+    year: 'Jul 2026',
     mark: 'L4',
     tone: 'blue',
+    badge: '/badges/topcit.png',
   },
   {
     title: 'Certified Information Technology Specialist (Python)',
@@ -53,6 +54,7 @@ export const certifications = [
     year: '2025',
     mark: 'Py',
     tone: 'green',
+    badge: '/badges/python.png',
   },
   {
     title: 'Certified Information Technology Specialist (Java)',
@@ -60,6 +62,7 @@ export const certifications = [
     year: '2024',
     mark: 'Jv',
     tone: 'amber',
+    badge: '/badges/java.png',
   },
   {
     title: 'Cybersecurity Essentials (Junior Cybersecurity Analyst Career Path)',
@@ -67,6 +70,7 @@ export const certifications = [
     year: 'Jul 2026',
     mark: 'CS',
     tone: 'slate',
+    badge: '/badges/cisco.png',
   },
 ]
 
@@ -90,22 +94,7 @@ export const flowstate = {
   logo: '/flowstate-logo.svg',
 }
 
-// Placeholder projects. Replace these with real ones as you build them.
-export const otherProjects = [
-  {
-    title: 'Project Placeholder',
-    description:
-      'This is a placeholder. Add a short description of a future project here.',
-    tech: ['Tech', 'Stack'],
-    repo: '',
-    placeholder: true,
-  },
-  {
-    title: 'Project Placeholder',
-    description:
-      'This is a placeholder. Add a short description of a future project here.',
-    tech: ['Tech', 'Stack'],
-    repo: '',
-    placeholder: true,
-  },
-]
+// Add real projects here as you build them, for example:
+// { title: 'My App', description: 'What it does.', tech: ['React'], repo: 'https://github.com/...' }
+// While this list is empty, the site shows a "Future projects coming soon" card.
+export const otherProjects = []

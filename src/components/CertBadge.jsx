@@ -3,7 +3,7 @@
 // Otherwise we draw a simple text badge (see .badge in global.css).
 export default function CertBadge({ mark, tone = 'slate', badge, label }) {
   if (badge) {
-    return <img className="badge-img" src={badge} alt={label} loading="lazy" />
+    return <img className="badge-img" src={badge} alt="" loading="lazy" />
   }
   return (
     <span className={`badge badge--${tone}`} aria-hidden="true">

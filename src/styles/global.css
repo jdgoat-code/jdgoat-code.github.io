@@ -339,6 +339,16 @@ a { color: inherit; }
 .card p { color: var(--text-muted); margin: 0; }
 .card--placeholder { border-style: dashed; }
 
+.coming-soon {
+  max-width: 560px;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.coming-soon h3 { font-size: 1.125rem; margin-bottom: var(--space-3); }
+.coming-soon p { color: var(--text-muted); }
+
 .link { color: var(--accent); text-decoration: none; font-weight: 500; }
 .link:hover { text-decoration: underline; }
 
@@ -347,7 +357,7 @@ a { color: inherit; }
    ============================================================ */
 .certs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
   gap: var(--space-4);
 }
 
@@ -367,9 +377,9 @@ a { color: inherit; }
 .badge,
 .badge-img {
   flex: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
 }
 
 .badge {
