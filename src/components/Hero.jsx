@@ -5,12 +5,28 @@ export default function Hero() {
     <section id="top" className="hero">
       <div className="container hero__grid">
         <div className="hero__text">
-          <p className="eyebrow">Hi, I'm {profile.name}</p>
+          <p className="hero__greeting">
+            Hi, I'm <span className="hero__name">{profile.name}</span>
+          </p>
           <h1 className="hero__title">{profile.title}</h1>
-          <p className="hero__intro">{profile.intro}</p>
+
+          <div className="hero__intro">
+            <p>
+              Computer Science student specializing in{' '}
+              <strong className="em em--mark">Software Engineering</strong>, driven by an interest
+              in building practical, user-focused applications. I enjoy transforming ideas into
+              functional products, solving real-world problems, and continuously refining my skills
+              through hands-on development.
+            </p>
+            <p>
+              Currently developing <strong className="em em--mark">Flowstate</strong>, a gamified
+              task management and team collaboration web application.
+            </p>
+          </div>
+
           <div className="hero__actions">
             <a href="#projects" className="btn btn--primary">
-              View projects
+              View projects <span className="btn__arrow" aria-hidden="true">→</span>
             </a>
             <a
               href={links.resume}

@@ -11,6 +11,7 @@
   --accent: #4f5d75;          /* muted slate-blue */
   --accent-hover: #3d495c;
   --accent-soft: #eef0f4;
+  --accent-wash: rgba(79, 93, 117, 0.16); /* soft marker highlight */
 
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -91,6 +92,23 @@ a { color: inherit; }
 }
 
 .prose { max-width: 680px; color: var(--text-muted); }
+
+/* About text */
+.about-copy { max-width: 66ch; }
+
+.about-copy p {
+  margin: 0 0 var(--space-5);
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.about-copy p:last-child { margin-bottom: 0; }
+
+.about-copy .about-copy__lead {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  color: var(--text);
+}
 
 /* CSS Grid: cards flow into as many columns as fit */
 .grid {
@@ -180,11 +198,16 @@ a { color: inherit; }
 .hero__photo { justify-self: center; width: min(100%, 340px); }
 .hero__photo img { width: 100%; height: auto; }
 
-.eyebrow {
-  color: var(--accent);
+/* Greeting: a little larger than body text, with the name in bold */
+.hero__greeting {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
   font-weight: 500;
-  margin-bottom: var(--space-3);
+  letter-spacing: -0.01em;
+  color: var(--accent);
 }
+
+.hero__name { font-weight: 700; color: var(--text); }
 
 .hero__title {
   font-size: clamp(2.25rem, 6vw, 3.75rem); /* scales smoothly with screen width */
@@ -192,12 +215,41 @@ a { color: inherit; }
   max-width: 14ch;
 }
 
-.hero__intro {
-  max-width: 560px;
-  margin-top: var(--space-5);
+.hero__intro { max-width: 52ch; margin-top: var(--space-5); }
+
+.hero__intro p {
+  margin: 0 0 var(--space-4);
   font-size: 1.125rem;
+  line-height: 1.75;
   color: var(--text-muted);
 }
+
+.hero__intro p:last-child { margin-bottom: 0; }
+
+/* Emphasis used in the hero and About text */
+.em { font-weight: 600; color: var(--text); }
+
+.em--mark {
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  background-image: linear-gradient(var(--accent-wash), var(--accent-wash));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 100% 0.35em;
+}
+
+/* Gentle entrance: each piece rises in, one after another */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+.hero__greeting { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__title { animation: rise 0.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__intro  { animation: rise 0.6s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__actions { animation: rise 0.6s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero__photo img { animation: fade 0.9s 0.25s ease both; }
 
 .hero__actions {
   display: flex;
@@ -222,6 +274,8 @@ a { color: inherit; }
 }
 
 .btn--primary { background: var(--accent); color: #fff; }
+.btn__arrow { margin-left: 0.5rem; transition: transform 0.15s ease; }
+.btn:hover .btn__arrow { transform: translateX(3px); }
 .btn--primary:hover { background: var(--accent-hover); }
 
 .btn--secondary { background: var(--surface); border-color: var(--border); }
@@ -565,5 +619,5 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
