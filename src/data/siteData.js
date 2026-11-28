@@ -9,7 +9,7 @@ export const profile = {
   photo: '/justin.webp',
   title: 'Aspiring Software Developer',
   intro:
-    'Computer Science student specializing in Software Engineering. I enjoy building practical applications and learning through hands-on projects. Right now I am building Flowstate, a productivity and team collaboration web app.',
+    'Computer Science student specializing in Software Engineering, driven by an interest in building practical, user-focused applications. I enjoy transforming ideas into functional products, solving real-world problems, and continuously refining my skills through hands-on development. Currently developing Flowstate, a gamified task management and team collaboration web application.',
 }
 
 export const links = {
