@@ -5,6 +5,8 @@ export const profile = {
   name: 'Justin',
   fullName: 'Justin D. Vergara',
   initials: 'JV',
+  logo: '/logo.png',
+  photo: '/justin.webp',
   title: 'Aspiring Software Developer',
   intro:
     'Computer Science student specializing in Software Engineering. I enjoy building practical applications and learning through hands-on projects. Right now I am building Flowstate, a productivity and team collaboration web app.',

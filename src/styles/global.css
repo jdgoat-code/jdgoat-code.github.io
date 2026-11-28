@@ -119,11 +119,12 @@ a { color: inherit; }
 }
 
 .navbar__logo {
-  font-weight: 700;
-  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
   text-decoration: none;
-  letter-spacing: -0.02em;
 }
+
+.navbar__logo img { height: 48px; width: auto; }
 
 .navbar__links {
   display: flex;
@@ -160,8 +161,24 @@ a { color: inherit; }
    5. HERO
    ============================================================ */
 .hero {
-  padding-block: calc(var(--space-8) * 1.4) var(--space-8);
+  padding-top: var(--space-7);
+  overflow: hidden;
 }
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.hero__text {
+  align-self: center;
+  padding-bottom: var(--space-8);
+}
+
+.hero__photo { justify-self: center; width: min(100%, 340px); }
+.hero__photo img { width: 100%; height: auto; }
 
 .eyebrow {
   color: var(--accent);
@@ -478,6 +495,10 @@ a { color: inherit; }
    ============================================================ */
 @media (max-width: 860px) {
   .featured { grid-template-columns: 1fr; padding: var(--space-5); }
+
+  .hero__grid { grid-template-columns: 1fr; gap: var(--space-5); }
+  .hero__text { padding-bottom: 0; }
+  .hero__photo { width: min(100%, 280px); }
 }
 
 @media (max-width: 640px) {

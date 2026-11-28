@@ -16,8 +16,13 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <a href="#top" className="navbar__logo" onClick={() => setOpen(false)}>
-          {profile.initials}
+        <a
+          href="#top"
+          className="navbar__logo"
+          aria-label={`${profile.fullName} - back to top`}
+          onClick={() => setOpen(false)}
+        >
+          <img src={profile.logo} alt="" height="48" />
         </a>
 
         <button
