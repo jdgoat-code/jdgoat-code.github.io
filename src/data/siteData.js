@@ -23,16 +23,17 @@ export const links = {
 }
 
 export const techStack = [
-  'JavaScript',
-  'React',
-  'Node.js',
-  'HTML',
-  'CSS',
-  'Supabase',
-  'Git & GitHub',
-  'Python',
-  'Java',
-  'SQL',
+  { name: 'JavaScript', logo: '/tech/javascript.svg' },
+  { name: 'React', logo: '/tech/react.svg' },
+  { name: 'Node.js', logo: '/tech/nodejs.svg' },
+  { name: 'HTML', logo: '/tech/html5.svg' },
+  { name: 'CSS', logo: '/tech/css3.svg' },
+  { name: 'Supabase', logo: '/tech/supabase.svg' },
+  { name: 'Git', logo: '/tech/git.svg' },
+  { name: 'GitHub', logo: '/tech/github.svg' },
+  { name: 'Python', logo: '/tech/python.svg' },
+  { name: 'Java', logo: '/tech/java.svg' },
+  { name: 'SQL', logo: '/tech/sql.svg' },
 ]
 
 // Certifications taken from the resume.

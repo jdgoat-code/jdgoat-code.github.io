@@ -74,3 +74,4 @@ Copyright (c) 2026 Justin D. Vergara. All rights reserved. See [LICENSE](LICENSE
 This repository is public for viewing. Please don't copy or reuse the code or content without permission.
 My photo, name, logo, resume, written content and Flowstate screenshots are personal and not licensed for reuse.
 Certification badges and logos belong to their respective owners (Pearson, Certiport, Cisco Networking Academy, TOPCIT).
+Technology logos in `public/tech/` come from [Devicon](https://devicon.dev) (MIT) and belong to their respective owners.

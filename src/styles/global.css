@@ -304,6 +304,47 @@ a { color: inherit; }
 
 .tag--lg { font-size: 0.9375rem; padding: 0.45rem 1rem; }
 
+/* Tech stack carousel: logos scroll slowly, pause on hover */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track { animation-play-state: paused; }
+
+.marquee__group {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  padding-right: var(--space-4); /* equal to the gap, so the loop has no jump */
+}
+
+@keyframes marquee-scroll { to { transform: translateX(-50%); } }
+
+.tech {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.7rem 1.1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease;
+}
+
+.tech:hover { border-color: var(--accent); }
+.tech img { width: 32px; height: 32px; }
+
 .status {
   font-size: 0.75rem;
   font-weight: 500;
@@ -620,4 +661,10 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+
+  /* No scrolling: show the logos as a wrapped grid instead */
+  .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; }
+  .marquee__group { flex: 0 1 auto; flex-wrap: wrap; padding-right: 0; }
+  .marquee__group[aria-hidden='true'] { display: none; }
 }
