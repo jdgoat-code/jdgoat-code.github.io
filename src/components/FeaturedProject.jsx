@@ -1,32 +1,48 @@
+import { useState } from 'react'
 import Section from './Section.jsx'
 import { flowstate } from '../data/siteData.js'
 
 export default function FeaturedProject() {
+  const [active, setActive] = useState(flowstate.desktopShots[0].id)
+  const shot = flowstate.desktopShots.find((s) => s.id === active) || flowstate.desktopShots[0]
+
   return (
     <Section id="projects" title="Featured project">
       <article className="featured">
         <div className="featured__media">
-          {flowstate.screenshot ? (
-            <a
-              href={flowstate.screenshot}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open the Flowstate screenshots full size"
-            >
-              <img
-                src={flowstate.screenshot}
-                alt="Flowstate screenshots: a kanban project board with team members, an analytics dashboard, the workspace customization panel, and light mode"
-                width="2400"
-                height="1520"
-                loading="lazy"
-              />
-            </a>
-          ) : (
-            <div className="placeholder" role="img" aria-label="Screenshot placeholder">
-              <span>Flowstate screenshot</span>
-              <small>Add public/flowstate-screenshot.png</small>
-            </div>
-          )}
+          <div className="shots__tabs" role="tablist" aria-label="Flowstate desktop screenshots">
+            {flowstate.desktopShots.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={s.id === active}
+                className={'shots__tab' + (s.id === active ? ' is-active' : '')}
+                onClick={() => setActive(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+          <a
+            href={shot.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open the ${shot.label} screenshot full size`}
+          >
+            <img src={shot.src} alt={shot.alt} width="1600" height="1000" loading="lazy" />
+          </a>
+
+          <p className="featured__label shots__caption">On a phone</p>
+          <ul className="phones">
+            {flowstate.phoneShots.map((p) => (
+              <li key={p.src}>
+                <a href={p.src} target="_blank" rel="noopener noreferrer" aria-label={`Open the phone ${p.label} screenshot full size`}>
+                  <img src={p.src} alt={p.alt} width="540" height="1168" loading="lazy" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="featured__body">
@@ -57,7 +73,17 @@ export default function FeaturedProject() {
           </ul>
 
           <div className="featured__actions">
-            {flowstate.repo ? (
+            {flowstate.live && (
+              <a
+                href={flowstate.live}
+                className="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Flowstate <span className="btn__arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+            {flowstate.repo && (
               <a
                 href={flowstate.repo}
                 className="btn btn--secondary"
@@ -66,10 +92,6 @@ export default function FeaturedProject() {
               >
                 View on GitHub
               </a>
-            ) : (
-              <span className="btn btn--disabled" aria-disabled="true">
-                GitHub link coming soon
-              </span>
             )}
           </div>
         </div>
