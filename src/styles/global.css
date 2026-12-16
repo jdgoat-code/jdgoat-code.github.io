@@ -295,15 +295,33 @@ a { color: inherit; }
 
 .tag--lg { font-size: 0.9375rem; padding: 0.45rem 1rem; }
 
-/* Tech stack: every technology is always visible, wrapping onto new lines */
-.techgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-  gap: var(--space-3);
-  padding: 0;
+/* Tech stack carousel (desktop): logos scroll slowly, pause on hover.
+   On phones and with reduced motion it becomes a tidy grid (see the media queries below). */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track { animation-play-state: paused; }
+
+.marquee__group {
+  display: flex;
+  flex: none;
+  gap: var(--space-4);
+  padding: 0 var(--space-4) 0 0; /* equal to the gap, so the loop has no jump */
   margin: 0;
   list-style: none;
 }
+
+@keyframes marquee-scroll { to { transform: translateX(-50%); } }
 
 .tech {
   display: flex;
@@ -319,7 +337,7 @@ a { color: inherit; }
 }
 
 .tech:hover { border-color: var(--accent); }
-.tech img { width: 28px; height: 28px; flex: none; }
+.tech img { width: 32px; height: 32px; flex: none; }
 .tech span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .status {
@@ -710,7 +728,10 @@ a { color: inherit; }
   .about-copy .about-copy__lead { font-size: 1.0625rem; }
 
   /* Tech stack: tidy two-column grid */
-  .techgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; animation: none; }
+  .marquee__group { flex: 1 1 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); padding: 0; }
+  .marquee__group[aria-hidden='true'] { display: none; }
   .tech { padding: 0.6rem 0.75rem; gap: var(--space-2); font-size: 0.9375rem; }
   .tech img { width: 24px; height: 24px; }
 
@@ -733,5 +754,11 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+
+  /* No scrolling: show the logos as a wrapped grid instead */
+  .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; }
+  .marquee__group { flex: 0 1 auto; flex-wrap: wrap; padding-right: 0; }
+  .marquee__group[aria-hidden='true'] { display: none; }
 
 }
