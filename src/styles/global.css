@@ -229,15 +229,6 @@ a { color: inherit; }
 /* Emphasis used in the hero and About text */
 .em { font-weight: 600; color: var(--text); }
 
-.em--mark {
-  padding-inline: 0.1em;
-  margin-inline: -0.1em;
-  background-image: linear-gradient(var(--accent-wash), var(--accent-wash));
-  background-repeat: no-repeat;
-  background-position: 0 90%;
-  background-size: 100% 0.35em;
-}
-
 /* Gentle entrance: each piece rises in, one after another */
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
@@ -306,8 +297,8 @@ a { color: inherit; }
 
 /* Tech stack: every technology is always visible, wrapping onto new lines */
 .techgrid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: var(--space-3);
   padding: 0;
   margin: 0;
@@ -328,7 +319,8 @@ a { color: inherit; }
 }
 
 .tech:hover { border-color: var(--accent); }
-.tech img { width: 32px; height: 32px; }
+.tech img { width: 28px; height: 28px; flex: none; }
+.tech span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .status {
   font-size: 0.75rem;
@@ -401,21 +393,26 @@ a { color: inherit; }
   margin: var(--space-5) 0 var(--space-2);
 }
 
+.featured__features { padding: 0; margin: 0; list-style: none; display: grid; gap: var(--space-2); }
+
 .featured__features li {
-  padding-left: 1.1rem;
+  padding-left: 1.5rem;
   position: relative;
-  color: var(--text-muted);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .featured__features li::before {
-  content: '–';
+  content: '✓';
   position: absolute;
   left: 0;
   color: var(--accent);
 }
 
-.featured__intro p { max-width: 62ch; color: var(--text-muted); }
-.featured__details { display: grid; grid-template-columns: 1fr; gap: var(--space-2) var(--space-7); }
+.featured__intro p { margin: 0; color: var(--text-muted); line-height: 1.7; }
+.featured__details { display: grid; grid-template-columns: 1fr; gap: var(--space-5) var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border); }
+.featured__details .tags { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .featured__details .featured__label { margin-top: 0; }
 @media (min-width: 761px) { .featured__details { grid-template-columns: 3fr 2fr; } }
 .featured__actions { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -689,6 +686,48 @@ a { color: inherit; }
 
   .navbar__links.is-open { display: flex; }
   .navbar__links a { padding-block: var(--space-3); }
+}
+
+
+/* ============================================================
+   12b. PHONE POLISH
+   ============================================================ */
+@media (max-width: 640px) {
+  .container { padding-inline: var(--space-4); }
+  .section { padding-block: var(--space-7); }
+  .section__title { font-size: 1.375rem; margin-bottom: var(--space-5); }
+
+  /* Hero: smaller photo, tighter text */
+  .hero { padding-top: var(--space-5); }
+  .hero__text { padding-bottom: var(--space-5); }
+  .hero__intro p { font-size: 1rem; line-height: 1.65; }
+  .hero__photo { width: min(70%, 240px); }
+  .hero__actions { flex-wrap: wrap; }
+
+  /* About */
+  .about-copy .about-copy__lead { font-size: 1.0625rem; line-height: 1.65; }
+  .about-copy p { line-height: 1.65; font-size: 0.9375rem; }
+  .about-copy .about-copy__lead { font-size: 1.0625rem; }
+
+  /* Tech stack: tidy two-column grid */
+  .techgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .tech { padding: 0.6rem 0.75rem; gap: var(--space-2); font-size: 0.9375rem; }
+  .tech img { width: 24px; height: 24px; }
+
+  /* Featured project card */
+  .featured { padding: var(--space-4); gap: var(--space-5); border-radius: 12px; }
+  .featured__header { flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+  .featured__header h3 { font-size: 1.25rem; }
+  .featured__intro p { font-size: 0.9375rem; }
+  .featured__actions .btn { width: 100%; justify-content: center; }
+  .featured__features li { font-size: 0.9rem; }
+  .tag { font-size: 0.75rem; padding: 0.2rem 0.6rem; }
+
+  /* Certifications, contact */
+  .cert { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
+  .badge, .badge-img { width: 48px; height: 48px; }
+  .form { padding: var(--space-4); margin-top: var(--space-6); }
+  .form .btn { width: 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
