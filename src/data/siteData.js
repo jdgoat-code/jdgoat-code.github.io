@@ -25,15 +25,21 @@ export const links = {
 export const techStack = [
   { name: 'JavaScript', logo: '/tech/javascript.svg' },
   { name: 'React', logo: '/tech/react.svg' },
+  { name: 'Vite', logo: '/tech/vite.svg' },
   { name: 'Node.js', logo: '/tech/nodejs.svg' },
+  { name: 'Express', logo: '/tech/express.svg' },
   { name: 'HTML', logo: '/tech/html5.svg' },
   { name: 'CSS', logo: '/tech/css3.svg' },
   { name: 'Supabase', logo: '/tech/supabase.svg' },
+  { name: 'PostgreSQL', logo: '/tech/postgresql.svg' },
+  { name: 'SQL', logo: '/tech/sql.svg' },
+  { name: 'Vercel', logo: '/tech/vercel.svg' },
+  { name: 'Cloudflare', logo: '/tech/cloudflare.svg' },
+  { name: 'Ollama', logo: '/tech/ollama.svg' },
   { name: 'Git', logo: '/tech/git.svg' },
   { name: 'GitHub', logo: '/tech/github.svg' },
   { name: 'Python', logo: '/tech/python.svg' },
   { name: 'Java', logo: '/tech/java.svg' },
-  { name: 'SQL', logo: '/tech/sql.svg' },
 ]
 
 // Certifications taken from the resume.
@@ -79,20 +85,32 @@ export const flowstate = {
   name: 'Flowstate',
   status: 'In Development',
   description:
-    'Flowstate is a productivity and team collaboration web application inspired by tools like Trello. It helps individuals and teams organize tasks, manage projects, and collaborate through a shared workspace.',
+    'Flowstate is a project and task management web app for individuals and small teams. Plan work on kanban boards with deadlines, priorities and subtasks, invite teammates to shared projects, and track progress in analytics. Sign in with Google or email. Privacy and security are built in: every user only sees their own projects, accounts can be deleted at any time, and data can be downloaded.',
   features: [
-    'Personal task management',
-    'Team workspaces',
-    'Invite friends or teammates',
-    'Organize and assign tasks',
-    'AI-assisted functionality',
+    'Kanban boards with priorities, deadlines and subtasks',
+    'Shared projects with private email invitations',
+    'Analytics, calendar and progress tracking',
+    'Google and email sign-in with bot protection',
+    'Users only see their own projects (row-level security)',
+    'Download your data or delete your account',
+    'Optional AI planner that runs on your own computer',
   ],
-  tech: ['React', 'JavaScript', 'Node.js', 'Supabase', 'Ollama', 'HTML', 'CSS'],
-  // TODO: replace with the real Flowstate repository URL
+  tech: ['React', 'Vite', 'JavaScript', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Vercel', 'Ollama'],
+  // The source code is private, so there is no repository link.
   repo: '',
-  // Combined showcase of the board, analytics and workspace customization.
-  screenshot: '/flowstate-showcase.webp',
-  logo: '/flowstate-logo.svg',
+  live: 'https://flowstate-blush-tau.vercel.app/',
+  logo: '/flowstate-logo.png',
+  // Real screenshots of the app (sample data). "desktop" shots are 16:10, "phone" shots are portrait.
+  desktopShots: [
+    { src: '/flowstate/login-desktop.webp', alt: 'Flowstate sign-in page with email, password and Google sign-in beside a dark preview panel' },
+    { src: '/flowstate/board-desktop.webp', alt: 'Flowstate kanban board with To Do, In Progress, Review and Done columns' },
+  ],
+  phoneShots: [
+    { src: '/flowstate/login-mobile.webp', alt: 'Flowstate sign-in page on a phone' },
+    { src: '/flowstate/home-mobile.webp', alt: 'Flowstate home screen on a phone with project stats and bottom navigation' },
+    { src: '/flowstate/projects-mobile.webp', alt: 'Flowstate projects list on a phone' },
+    { src: '/flowstate/board-mobile.webp', alt: 'Flowstate project page on a phone' },
+  ],
 }
 
 // Add real projects here as you build them, for example:

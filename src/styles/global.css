@@ -304,30 +304,15 @@ a { color: inherit; }
 
 .tag--lg { font-size: 0.9375rem; padding: 0.45rem 1rem; }
 
-/* Tech stack carousel: logos scroll slowly, pause on hover */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.marquee__track {
+/* Tech stack: every technology is always visible, wrapping onto new lines */
+.techgrid {
   display: flex;
-  width: max-content;
-  animation: marquee-scroll 45s linear infinite;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
-
-.marquee:hover .marquee__track,
-.marquee:focus-within .marquee__track { animation-play-state: paused; }
-
-.marquee__group {
-  display: flex;
-  flex: none;
-  gap: var(--space-4);
-  padding-right: var(--space-4); /* equal to the gap, so the loop has no jump */
-}
-
-@keyframes marquee-scroll { to { transform: translateX(-50%); } }
 
 .tech {
   display: flex;
@@ -429,7 +414,55 @@ a { color: inherit; }
   color: var(--accent);
 }
 
-.featured__actions { margin-top: var(--space-5); }
+.featured__intro p { max-width: 62ch; color: var(--text-muted); }
+.featured__details { display: grid; grid-template-columns: 1fr; gap: var(--space-2) var(--space-7); }
+.featured__details .featured__label { margin-top: 0; }
+@media (min-width: 761px) { .featured__details { grid-template-columns: 3fr 2fr; } }
+.featured__actions { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Screenshot collage: two staggered, overlapping desktop shots above a row of four phone shots */
+.featured__media { display: grid; gap: var(--space-5); }
+
+.collage {
+  position: relative;
+  aspect-ratio: 100 / 68;
+}
+
+.collage__shot {
+  position: absolute;
+  width: 62%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(20, 20, 30, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.collage__shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+.collage__shot--back { left: 0; top: 0; z-index: 1; }
+.collage__shot--front { right: 0; bottom: 0; z-index: 2; }
+.collage__shot:hover,
+.collage__shot:focus-visible { transform: translateY(-4px); z-index: 3; box-shadow: 0 16px 38px rgba(20, 20, 30, 0.2); }
+.collage__shot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.phones a { display: block; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(20, 20, 30, 0.1); }
+.phones a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.phones img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 560px) {
+  .collage { aspect-ratio: auto; display: grid; gap: var(--space-3); }
+  .collage__shot { position: static; width: 100%; }
+  .phones { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .phones a { border-radius: 12px; }
+}
 
 /* ============================================================
    9. PROJECT CARDS
@@ -662,9 +695,4 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 
-  /* No scrolling: show the logos as a wrapped grid instead */
-  .marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
-  .marquee__track { width: auto; }
-  .marquee__group { flex: 0 1 auto; flex-wrap: wrap; padding-right: 0; }
-  .marquee__group[aria-hidden='true'] { display: none; }
 }

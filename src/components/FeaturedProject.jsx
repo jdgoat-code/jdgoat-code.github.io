@@ -5,31 +5,7 @@ export default function FeaturedProject() {
   return (
     <Section id="projects" title="Featured project">
       <article className="featured">
-        <div className="featured__media">
-          {flowstate.screenshot ? (
-            <a
-              href={flowstate.screenshot}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open the Flowstate screenshots full size"
-            >
-              <img
-                src={flowstate.screenshot}
-                alt="Flowstate screenshots: a kanban project board with team members, an analytics dashboard, the workspace customization panel, and light mode"
-                width="2400"
-                height="1520"
-                loading="lazy"
-              />
-            </a>
-          ) : (
-            <div className="placeholder" role="img" aria-label="Screenshot placeholder">
-              <span>Flowstate screenshot</span>
-              <small>Add public/flowstate-screenshot.png</small>
-            </div>
-          )}
-        </div>
-
-        <div className="featured__body">
+        <div className="featured__intro">
           <div className="featured__header">
             {flowstate.logo && (
               <img className="featured__logo" src={flowstate.logo} alt="" width="40" height="40" />
@@ -40,24 +16,18 @@ export default function FeaturedProject() {
 
           <p>{flowstate.description}</p>
 
-          <h4 className="featured__label">Main features</h4>
-          <ul className="featured__features">
-            {flowstate.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-
-          <h4 className="featured__label">Built with</h4>
-          <ul className="tags">
-            {flowstate.tech.map((t) => (
-              <li key={t} className="tag">
-                {t}
-              </li>
-            ))}
-          </ul>
-
           <div className="featured__actions">
-            {flowstate.repo ? (
+            {flowstate.live && (
+              <a
+                href={flowstate.live}
+                className="btn btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Flowstate <span className="btn__arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+            {flowstate.repo && (
               <a
                 href={flowstate.repo}
                 className="btn btn--secondary"
@@ -66,11 +36,54 @@ export default function FeaturedProject() {
               >
                 View on GitHub
               </a>
-            ) : (
-              <span className="btn btn--disabled" aria-disabled="true">
-                GitHub link coming soon
-              </span>
             )}
+          </div>
+        </div>
+        <div className="featured__media">
+          <div className="collage">
+            {flowstate.desktopShots.map((shot, i) => (
+              <a
+                key={shot.src}
+                className={'collage__shot collage__shot--' + (i === 0 ? 'back' : 'front')}
+                href={shot.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open screenshot ${i + 1} full size`}
+              >
+                <img src={shot.src} alt={shot.alt} width="1600" height="1000" loading="lazy" />
+              </a>
+            ))}
+          </div>
+
+          <ul className="phones">
+            {flowstate.phoneShots.map((p, i) => (
+              <li key={p.src}>
+                <a href={p.src} target="_blank" rel="noopener noreferrer" aria-label={`Open phone screenshot ${i + 1} full size`}>
+                  <img src={p.src} alt={p.alt} width="540" height="1168" loading="lazy" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="featured__details">
+          <div className="featured__col">
+            <h4 className="featured__label">Main features</h4>
+          <ul className="featured__features">
+            {flowstate.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+          </div>
+          <div className="featured__col">
+            <h4 className="featured__label">Built with</h4>
+            <ul className="tags">
+              {flowstate.tech.map((t) => (
+                <li key={t} className="tag">
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </article>
