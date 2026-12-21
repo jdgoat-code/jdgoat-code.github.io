@@ -85,7 +85,7 @@ export const flowstate = {
   name: 'Flowstate',
   status: 'In Development',
   description:
-    'Flowstate is a project and task management web app for individuals and small teams. Plan work on kanban boards with deadlines, priorities and subtasks, invite teammates to shared projects, and track progress in analytics. Sign in with Google or email. Privacy and security are built in: every user only sees their own projects, accounts can be deleted at any time, and data can be downloaded.',
+    'Flowstate is a project and task management web app for individuals and small teams. Plan work on kanban boards with deadlines, priorities and subtasks, invite teammates to shared projects, and track progress in analytics. Sign in with Google or email. An optional AI planner turns an idea into a project plan using your own free Gemini key or a local model. Privacy and security are built in: every user only sees their own projects, accounts can be deleted at any time, and data can be downloaded.',
   features: [
     'Kanban boards with priorities, deadlines and subtasks',
     'Shared projects with private email invitations',
@@ -93,9 +93,11 @@ export const flowstate = {
     'Google and email sign-in with bot protection',
     'Users only see their own projects (row-level security)',
     'Download your data or delete your account',
-    'Optional AI planner that runs on your own computer',
+    'Optional AI planner: your own Gemini key (stored encrypted, write-only) or a local Ollama model',
+    'XP, levels and achievements to keep work fun',
+    'Light and dark themes with customizable workspace styles',
   ],
-  tech: ['React', 'Vite', 'JavaScript', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Vercel', 'Ollama'],
+  tech: ['React', 'Vite', 'JavaScript', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Vercel', 'Gemini API', 'Ollama'],
   // The source code is private, so there is no repository link.
   repo: '',
   live: 'https://flowstate-blush-tau.vercel.app/',

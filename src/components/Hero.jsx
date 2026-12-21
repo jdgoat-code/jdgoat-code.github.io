@@ -19,8 +19,9 @@ export default function Hero() {
               through hands-on development.
             </p>
             <p>
-              Currently developing <strong className="em">Flowstate</strong>, a gamified
-              task management and team collaboration web application.
+              Currently building <strong className="em">Flowstate</strong>, a gamified
+              project and task management web app for teams, with an optional AI planner
+              (bring your own Gemini key, or run it locally) and privacy and security built in.
             </p>
           </div>
 
